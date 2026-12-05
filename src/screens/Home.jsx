@@ -1,11 +1,13 @@
 import {
   Box,
+  Button,
   Center,
   Container,
   Heading,
   Image,
   Link,
   Text,
+  Stack,
   useColorModeValue,
 } from "@chakra-ui/react";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
@@ -40,6 +42,17 @@ const Home = () => {
         </Link>
       </Text>
       <Text textAlign="center" fontSize="sm" mt={1}>Taps &amp; Meters</Text>
+
+      <Stack direction={{ base: "column", sm: "row" }} justify="center" mt={5} spacing={3}>
+        <Button as={NavLink} to="/about" colorScheme="blue" minH="44px"
+          className="portfolio-tap portfolio-lift">
+          Utility review experience
+        </Button>
+        <Button as={NavLink} to="/projects" variant="outline" colorScheme="blue" minH="44px"
+          className="portfolio-tap portfolio-lift">
+          Selected projects
+        </Button>
+      </Stack>
 
       <Box mt={{ base: 5, md: 7 }} color={ink}>
         <Prose>

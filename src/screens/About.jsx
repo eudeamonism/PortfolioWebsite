@@ -12,7 +12,7 @@ const About = () => {
   const reduceMotion = usePrefersReducedMotion();
 
   return (
-    <>
+    <Box as="main" pb={10}>
       <Heading
         as="h1"
         fontSize={{ base: "2xl", md: "3xl", xl: "4xl" }}
@@ -65,6 +65,15 @@ const About = () => {
               I also set up a Microsoft Bookings intake for plan-review consultations so applicants
               can identify the review comment or requirement they want to discuss before we meet.
             </Text>
+            <Box borderLeftWidth="2px" borderColor={cardBorder} pl={3} py={1}>
+              <Heading as="h3" size="sm" mb={1}>Review example (illustrative)</Heading>
+              <Text>
+                Two buildings share a plat, but the Wastewater Capacity Reservation (WCR) letter
+                covers only one. I would compare the letter’s building, use, and connection with
+                the utility drawings, then write a comment explaining the mismatch and what the
+                applicant should clarify before resubmittal.
+              </Text>
+            </Box>
             <Accordion allowToggle reduceMotion={reduceMotion}>
               <AccordionItem borderColor={cardBorder} borderBottomWidth={0}>
                 <Heading as="h3" size="sm">
@@ -85,7 +94,8 @@ const About = () => {
                     <Text>
                       Houston’s Infrastructure Design Manual covers the easement, water service,
                       and wastewater drawing requirements I reference in plan review. The City’s
-                      Utility Analysis guidance explains capacity reservations and points of connection.
+                      plan review guide lists the capacity letter and points of connection among
+                      the documents and details checked during review.
                     </Text>
                     <Link
                       href="https://www.houstonpermittingcenter.org/media/6371/download?inline="
@@ -93,15 +103,15 @@ const About = () => {
                       color={resourceInk}
                       textDecoration="underline"
                     >
-                      2026 Infrastructure Design Manual
+                      2026 Infrastructure Design Manual (PDF)
                     </Link>
                     <Link
-                      href="https://www.houstonpermittingcenter.org/media/1016/download?inline=#page=1"
+                      href="https://www.houstonpermittingcenter.org/sites/g/files/nwywnm431/files/2025-09/Understanding%20The%20Plan%20Review%20Process_BuildExpo%202025.pdf#page=16"
                       isExternal
                       color={resourceInk}
                       textDecoration="underline"
                     >
-                      Wastewater Capacity Reservation guidance
+                      Houston plan review guide (PDF)
                     </Link>
                   </Stack>
                 </AccordionPanel>
@@ -115,7 +125,7 @@ const About = () => {
               {/* =========================
                   WORK EXPERIENCE (TABLE STYLE)
                  ========================= */}
-              <h4>Work Experience</h4>
+              <h2>Work Experience</h2>
               <Box role="region" aria-label="Work experience table" tabIndex={0} overflowX="auto">
               <table style={{ minWidth: "34rem" }}>
                 <thead>
@@ -229,9 +239,38 @@ const About = () => {
               <hr />
 
               {/* =========================
+                  EDUCATION (TABLE STYLE)
+                 ========================= */}
+              <h2>Education</h2>
+              <Box role="region" aria-label="Education table" tabIndex={0} overflowX="auto">
+              <table style={{ minWidth: "34rem" }}>
+                <thead>
+                  <tr>
+                    <th>University</th>
+                    <th>Degree</th>
+                    <th>Dates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>University of Houston</td>
+                    <td>Master of Education</td>
+                    <td>08/2013 – 12/2015</td>
+                  </tr>
+                  <tr>
+                    <td>University of Houston</td>
+                    <td>Bachelor of Architecture</td>
+                    <td>08/2002 – 12/2007</td>
+                  </tr>
+                </tbody>
+              </table>
+              </Box>
+
+              <hr />
+              {/* =========================
                   CERTIFICATIONS
                  ========================= */}
-              <h4>Certifications</h4>
+              <h2>Certifications</h2>
               <Box role="region" aria-label="Certifications table" tabIndex={0} overflowX="auto">
               <table style={{ minWidth: "34rem" }}>
                 <thead>
@@ -358,7 +397,10 @@ const About = () => {
               {/* =========================
                   CONTINUING EDUCATION (TABLE STYLE)
                  ========================= */}
-              <h4>Continuing Education</h4>
+              <Box as="details" my={4}>
+              <Box as="summary" cursor="pointer" fontWeight="semibold" minH="44px" py={2}>
+                Continuing Education
+              </Box>
               <Box role="region" aria-label="Continuing education table" tabIndex={0} overflowX="auto">
               <table style={{ minWidth: "34rem" }}>
                 <thead>
@@ -670,42 +712,14 @@ const About = () => {
                 </tbody>
               </table>
               </Box>
-
-              <hr />
-
-              {/* =========================
-                  EDUCATION (TABLE STYLE)
-                 ========================= */}
-              <h4>Education</h4>
-              <Box role="region" aria-label="Education table" tabIndex={0} overflowX="auto">
-              <table style={{ minWidth: "34rem" }}>
-                <thead>
-                  <tr>
-                    <th>University</th>
-                    <th>Degree</th>
-                    <th>Dates</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>University of Houston</td>
-                    <td>Master of Education</td>
-                    <td>08/2013 – 12/2015</td>
-                  </tr>
-                  <tr>
-                    <td>University of Houston</td>
-                    <td>Bachelor of Architecture</td>
-                    <td>08/2002 – 12/2007</td>
-                  </tr>
-                </tbody>
-              </table>
               </Box>
 
               <hr />
+
             </Prose>
         </Box>
       </Container>
-    </>
+    </Box>
   );
 };
 

@@ -56,24 +56,10 @@ const About = () => {
             </Box>
             <Text>
               I review architectural and civil utility plans for proposed water and sanitary sewer
-              connections. I check that drawings distinguish existing from proposed utilities and
-              that proposed connections match approved capacity and points of connection. I write
-              clear review comments and meet with applicants and their design teams to explain
-              what needs to be addressed before resubmittal.
+              service. Within my review scope, I compare utility drawings with the supporting
+              documents and applicable City standards. I write review comments and help applicants
+              and their design teams understand what to address before resubmittal.
             </Text>
-            <Text>
-              I also set up a Microsoft Bookings intake for plan-review consultations so applicants
-              can identify the review comment or requirement they want to discuss before we meet.
-            </Text>
-            <Box borderLeftWidth="2px" borderColor={cardBorder} pl={3} py={1}>
-              <Heading as="h3" size="sm" mb={1}>Review example (illustrative)</Heading>
-              <Text>
-                Two buildings share a plat, but the Wastewater Capacity Reservation (WCR) letter
-                covers only one. I would compare the letter’s building, use, and connection with
-                the utility drawings, then write a comment explaining the mismatch and what the
-                applicant should clarify before resubmittal.
-              </Text>
-            </Box>
             <Accordion allowToggle reduceMotion={reduceMotion}>
               <AccordionItem borderColor={cardBorder} borderBottomWidth={0}>
                 <Heading as="h3" size="sm">

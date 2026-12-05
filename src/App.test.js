@@ -121,10 +121,11 @@ test('retains archived projects without presenting unavailable links as demos', 
   expect(links.some((link) => link.href.includes('1.24NAT'))).toBe(false);
 });
 
-test('prioritizes education before certifications and keeps the City example illustrative', () => {
+test('prioritizes education before certifications and describes the City role without case examples', () => {
   renderPortfolio('/about');
-  expect(screen.getByRole('heading', { name: 'Review example (illustrative)' })).toBeVisible();
-  expect(screen.getByText(/Two buildings share a plat/)).toBeVisible();
+  expect(screen.queryByRole('heading', { name: /review example/i })).not.toBeInTheDocument();
+  expect(screen.queryByText(/Two buildings share a plat/i)).not.toBeInTheDocument();
+  expect(screen.getByText(/I write review comments and help applicants/i)).toBeVisible();
 
   const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
   expect(headings).toEqual(['Senior Plan Analyst', 'Work Experience', 'Education', 'Certifications']);

@@ -1,4 +1,4 @@
-import { Box, Heading, Stack, Text } from "@chakra-ui/react";
+import { ExperienceList, ExperienceTable } from "./ExperienceList";
 
 const workHistory = [
   {
@@ -92,45 +92,16 @@ const workHistory = [
   },
 ];
 
+const rows = workHistory.map(({ employer, title, duties, dates }) => ({
+  key: employer, title, byline: employer, meta: dates, body: duties,
+  cells: [employer, title, duties, dates],
+}));
+
 export default function WorkHistory() {
   return (
     <>
-      <Box display={{ base: "none", md: "block" }} role="region" aria-label="Work experience table"
-        tabIndex={0} overflowX="auto">
-        <table style={{ minWidth: "34rem" }}>
-          <thead>
-            <tr>
-              <th scope="col">Employer</th>
-              <th scope="col">Title</th>
-              <th scope="col">Duty / Highlights</th>
-              <th scope="col">Dates</th>
-            </tr>
-          </thead>
-          <tbody>
-            {workHistory.map(({ employer, title, duties, dates }) => (
-              <tr key={employer}>
-                <td>{employer}</td>
-                <td>{title}</td>
-                <td>{duties}</td>
-                <td>{dates}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Box>
-      <Stack as="ul" role="list" aria-label="Work experience by role"
-        display={{ base: "flex", md: "none" }} listStyleType="none" sx={{ "&": { ml: 0, pl: 0 } }}
-        spacing={3}>
-        {workHistory.map(({ employer, title, duties, dates }) => (
-          <Box as="li" key={employer} borderWidth="1px" rounded="md" p={3}
-            sx={{ "&": { pl: 3 }, "&::marker": { content: "none" } }}>
-            <Heading as="h3" fontSize="md" sx={{ "&": { my: 0 } }}>{title}</Heading>
-            <Text fontWeight="semibold" fontSize="sm" sx={{ "&": { my: 1 } }}>{employer}</Text>
-            <Text fontSize="sm" sx={{ "&": { my: 1 } }}>{dates}</Text>
-            <Text fontSize="sm" sx={{ "&": { mt: 2, mb: 0 } }}>{duties}</Text>
-          </Box>
-        ))}
-      </Stack>
+      <ExperienceTable label="Work experience table" columns={["Employer", "Title", "Duty / Highlights", "Dates"]} rows={rows} />
+      <ExperienceList label="Work experience by role" rows={rows} />
     </>
   );
 }

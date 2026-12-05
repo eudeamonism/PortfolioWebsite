@@ -142,3 +142,13 @@ test('redirects old Contact URLs to the current contact links', async () => {
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
   expect(screen.queryByRole('link', { name: /résumé|github/i })).not.toBeInTheDocument();
 });
+
+test('keeps credentials readable as lists on narrow screens', () => {
+  renderPortfolio();
+  const degrees = screen.getByRole('list', { name: 'Degrees' });
+  const certifications = screen.getByRole('list', { name: 'Certifications' });
+  expect(within(degrees).getAllByRole('listitem')).toHaveLength(2);
+  expect(within(certifications).getAllByRole('listitem')).toHaveLength(7);
+  expect(within(certifications).getByRole('link', { name: /Getting Started with Serverless/ }))
+    .toHaveAttribute('href', expect.stringContaining('credly.com'));
+});

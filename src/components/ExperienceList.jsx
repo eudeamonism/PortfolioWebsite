@@ -29,12 +29,13 @@ export function ExperienceList({ label, rows }) {
   return (
     <Stack as="ul" role="list" aria-label={label} display={{ base: "flex", md: "none" }}
       m={0} p={0} listStyleType="none" spacing={0}>
-      {rows.map(({ key, title, byline, meta, body }) => (
+      {rows.map(({ key, title, byline, meta, body, extra }) => (
         <Stack as="li" key={key} spacing={1} py={4} borderTopWidth="1px" borderColor={rule}>
           <Heading as="h3" size="sm" color={ink}>{title}</Heading>
           {byline && <Text fontWeight="semibold" fontSize="sm">{byline}</Text>}
           {meta && <Text color={muted} fontSize="sm">{meta}</Text>}
           {body && <Text pt={1} fontSize="sm">{body}</Text>}
+          {extra}
         </Stack>
       ))}
     </Stack>

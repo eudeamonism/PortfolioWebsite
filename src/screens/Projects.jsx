@@ -95,9 +95,10 @@ export default function Projects() {
   return (
     <Container as="main" maxW="container.xl" px={{ base: 4, md: 8 }} py={{ base: 6, md: 10 }}>
       <Stack spacing={3} maxW="3xl" mb={7}>
-        <Heading as="h1" size={{ base: "lg", md: "xl" }} color={headingColor}>Selected projects</Heading>
+        <Heading as="h1" size={{ base: "lg", md: "xl" }} color={headingColor}>Projects &amp; Skills</Heading>
         <Text color={muted}>Revit tools for architecture teams and web projects that show how I design interfaces and build the workflows behind them.</Text>
       </Stack>
+      <Heading as="h2" size="md" color={headingColor} mb={4}>Selected projects</Heading>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5}>
         {selected.map(({ name, type, detail, tags, context, links }, index) => (
           <Stack
@@ -113,7 +114,7 @@ export default function Projects() {
             minW={0}
           >
             <Text fontSize="sm" fontWeight="semibold" color={muted}>{type}</Text>
-            <Heading as="h2" id={`project-${index}`} size="md" color={headingColor}>{name}</Heading>
+            <Heading as="h3" id={`project-${index}`} size="md" color={headingColor}>{name}</Heading>
             <Text>{detail}</Text>
             <Wrap spacing={2}>
               {tags.map((tag) => <WrapItem key={tag}><Badge colorScheme="blue">{tag}</Badge></WrapItem>)}
@@ -128,6 +129,29 @@ export default function Projects() {
           </Stack>
         ))}
       </SimpleGrid>
+      <Stack as="section" id="skills" aria-labelledby="skills-heading" scrollMarginTop="64px" mt={8} spacing={4}>
+        <Heading as="h2" id="skills-heading" size="md" color={headingColor}>Technical skills</Heading>
+        <SimpleGrid as="dl" columns={{ base: 1, md: 3 }} spacing={5}>
+          <Box>
+            <Text as="dt" fontWeight="semibold">Utility plan review</Text>
+            <Text as="dd" color={muted} fontSize="sm" mt={1}>
+              Water and sanitary sewer drawings, capacity letters, recorded plats and easements, plan-and-profile sheets, and applicant review comments.
+            </Text>
+          </Box>
+          <Box>
+            <Text as="dt" fontWeight="semibold">Architecture &amp; BIM</Text>
+            <Text as="dd" color={muted} fontSize="sm" mt={1}>
+              Drawing coordination and documentation; Revit automation with C#/.NET, Dynamo, and Python; internal tools and team training.
+            </Text>
+          </Box>
+          <Box>
+            <Text as="dt" fontWeight="semibold">Web &amp; data</Text>
+            <Text as="dd" color={muted} fontSize="sm" mt={1}>
+              Responsive interfaces with React, TypeScript, and Chakra UI; Express and MongoDB APIs; component testing, Git, and Vercel. Power BI and Excel for reporting.
+            </Text>
+          </Box>
+        </SimpleGrid>
+      </Stack>
       <Box as="details" mt={7} rounded="lg" borderWidth="1px" borderColor={border} bg={cardBg}>
         <Box as="summary" className="portfolio-tap" cursor="pointer" px={4} py={3} fontWeight="semibold">
           Project archive

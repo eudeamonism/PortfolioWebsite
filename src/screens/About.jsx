@@ -82,6 +82,18 @@ const About = () => {
                 </thead>
                 <tbody>
                   <tr>
+                    <td>City of Houston Public Works · Houston, TX</td>
+                    <td>Senior Plan Analyst</td>
+                    <td>
+                      Review water and sanitary sewer utility plans for Taps &amp; Meters.
+                      Check capacity reservation letters and points of connection against
+                      utility drawings, recorded plats, applicable easements, and approved
+                      plan-and-profile sheets as required. Apply Houston’s Infrastructure
+                      Design Manual and clarify review comments for applicants.
+                    </td>
+                    <td>Dec 2025–Present</td>
+                  </tr>
+                  <tr>
                     <td>VLK Architects · Houston, TX</td>
                     <td>Software Dev — BIM Automation & Plugins</td>
                     <td>

@@ -34,6 +34,10 @@ function renderPortfolio(path = '/') {
 test('links from Home to the current City of Houston role', async () => {
   renderPortfolio();
 
+  expect(screen.getByRole('heading', { name: 'Evan Vargas' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'What I review' })).toBeInTheDocument();
+  expect(screen.getByText('Plats and easements.')).toBeInTheDocument();
+
   const link = screen.getByRole('link', {
     name: 'Senior Plan Analyst · City of Houston Public Works',
   });
@@ -51,5 +55,9 @@ test('opens Experience directly and retains past work', () => {
   expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Senior Plan Analyst' })).toBeInTheDocument();
   const past = screen.getByRole('region', { name: 'Work experience table' });
-  expect(within(past).getByText(/VLK Architects/)).toBeInTheDocument();
+  const [, current, previous] = within(past).getAllByRole('row');
+  expect(within(current).getByText(/City of Houston Public Works/)).toBeInTheDocument();
+  expect(within(current).getByText('Senior Plan Analyst')).toBeInTheDocument();
+  expect(within(current).getByText(/Dec 2025.*Present/)).toBeInTheDocument();
+  expect(within(previous).getByText(/VLK Architects/)).toBeInTheDocument();
 });

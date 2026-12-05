@@ -9,17 +9,13 @@ import {
   MenuList,
   Button,
   Text,
-  Link,
-  MenuItem,
-  useColorMode
+  MenuItem
 } from "@chakra-ui/react";
-import TitleNav from "../components/TitleNav";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import { NavLink } from "../components/NavLink";
 import { ColorModeSwitcher } from "../components/ColorModeSwitcher";
 
 const NavBar = () => {
-  const {colorMode, toggleColorMode} = useColorMode();
   const [activeLink, setActiveLink] = useState(null);
 
   const handleLinkClick = (link) => {

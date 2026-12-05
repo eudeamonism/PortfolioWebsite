@@ -1,4 +1,4 @@
-import { Tabs, Tab, TabList, TabPanels, TabPanel, Text } from "@chakra-ui/react";
+import { Tabs, Tab, TabList, TabPanels, TabPanel } from "@chakra-ui/react";
 
 import Ecomm from "../Projects/EComm";
 import Viewer from "../Projects/Viewer";

@@ -11,7 +11,6 @@ import {
   VisuallyHidden,
 } from "@chakra-ui/react";
 import { AiOutlineGithub } from "react-icons/ai";
-import { FiExternalLink } from "react-icons/fi";
 import { motion } from "framer-motion";
 
 const EComm = () => {

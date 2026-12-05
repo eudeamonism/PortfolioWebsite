@@ -13,7 +13,7 @@ const selected = [
     detail: "I built Revit plugins and internal tools to automate renumbering, sheet data, and room and door workflows. I designed the plugin interfaces and wrote documentation and training for the teams using them.",
     tags: ["Revit", "C# / .NET", "Dynamo", "Python"],
     context: "Internal work. Tools and project files aren’t public.",
-    links: [{ label: "See VLK in Experience", path: "/about" }],
+    links: [{ label: "See VLK in Experience", path: "/" }],
   },
   {
     name: "Neighbors",

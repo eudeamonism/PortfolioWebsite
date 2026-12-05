@@ -14,11 +14,9 @@ import { ColorModeSwitcher } from "../components/ColorModeSwitcher";
 import "./portfolio-motion.css";
 
 const links = [
-  { to: "/", label: "About Me", desktopLabel: "Evan Vargas" },
-  { to: "/about", label: "Experience" },
+  { to: "/", label: "Experience" },
   { to: "/skills", label: "Skills" },
   { to: "/projects", label: "Projects" },
-  { to: "/contact", label: "Contact" },
 ];
 
 const NavBar = () => {
@@ -61,7 +59,7 @@ const NavBar = () => {
       {isDesktop ? (
         <Flex align="center" justify="space-evenly" gap={1} px={3} py={2} color={ink}>
           <ColorModeSwitcher />
-          {links.map(({ to, label, desktopLabel }) => (
+          {links.map(({ to, label }) => (
             <Link
               key={to}
               as={NavLink}
@@ -73,12 +71,12 @@ const NavBar = () => {
               minH="40px"
               px={{ base: 2, md: 3 }}
               rounded="md"
-              fontWeight={desktopLabel ? "bold" : "medium"}
+              fontWeight="medium"
               _hover={{ bg: hover, textDecoration: "none" }}
               _focusVisible={{ outline: "2px solid", outlineColor: outline, outlineOffset: "2px" }}
               _activeLink={{ bg: active, fontWeight: "semibold" }}
             >
-              {desktopLabel || label}
+              {label}
             </Link>
           ))}
         </Flex>

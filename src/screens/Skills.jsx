@@ -9,7 +9,7 @@ const skillGroups = [
       "Wastewater Capacity Reservation letters, recorded plats, and applicable easement agreements",
       "Infrastructure Design Manual requirements, written review comments, and applicant consultations",
     ],
-    link: ["See utility review experience", "/about"],
+    link: ["See utility review experience", "/"],
   },
   {
     title: "Architecture and BIM automation",

@@ -31,39 +31,42 @@ function renderPortfolio(path = '/') {
   );
 }
 
-test('links from Home to the current City of Houston role', async () => {
+test('opens Experience on the homepage and shows only the requested contact links', () => {
   renderPortfolio();
-
-  expect(screen.getByRole('heading', { name: 'Evan Vargas' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'What I review' })).toBeInTheDocument();
-  expect(screen.getByText('Plats and easements.')).toBeInTheDocument();
-
-  const link = screen.getByRole('link', {
-    name: 'Senior Plan Analyst · City of Houston Public Works',
-  });
-  expect(link).toHaveAttribute('href', '/about');
-  fireEvent.click(link);
-
-  const role = await screen.findByRole('region', { name: 'Senior Plan Analyst' });
-  expect(within(role).getByText('City of Houston Public Works')).toBeInTheDocument();
-  expect(within(role).getByText(/Dec 2025.*Present/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'Evan Vargas' })).toBeVisible();
+  const role = screen.getByRole('region', { name: 'Senior Plan Analyst' });
+  expect(within(role).getByText('City of Houston Public Works')).toBeVisible();
+  expect(within(role).getByText(/Dec 2025.*Present/)).toBeVisible();
+  const contact = screen.getByLabelText('Contact Evan Vargas');
+  const links = within(contact).getAllByRole('link');
+  expect(links.map(link => link.getAttribute('href'))).toEqual([
+    expect.stringMatching(/^tel:/),
+    expect.stringMatching(/^mailto:/),
+    'https://www.linkedin.com/in/evanvargas/',
+  ]);
+  expect(screen.queryByRole('link', { name: /about me|selected projects|utility review experience/i }))
+    .not.toBeInTheDocument();
 });
 
-test('opens Experience directly and retains past work', () => {
+test('redirects old Experience links and retains desktop and mobile work history', async () => {
   renderPortfolio('/about');
 
-  expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Evan Vargas', level: 1 })).toBeVisible();
   expect(screen.getByRole('region', { name: 'Senior Plan Analyst' })).toBeInTheDocument();
-  const past = screen.getByRole('region', { name: 'Work experience table' });
-  const [, current, previous] = within(past).getAllByRole('row');
+  const past = screen.getByLabelText('Work experience table');
+  const [, current, previous] = within(past).getAllByRole('row', { hidden: true });
   expect(within(current).getByText(/City of Houston Public Works/)).toBeInTheDocument();
   expect(within(current).getByText('Senior Plan Analyst')).toBeInTheDocument();
   expect(within(current).getByText(/Dec 2025.*Present/)).toBeInTheDocument();
   expect(within(previous).getByText(/VLK Architects/)).toBeInTheDocument();
+  const mobile = screen.getByRole('list', { name: 'Work experience by role' });
+  const [first] = within(mobile).getAllByRole('listitem');
+  expect(within(first).getByText(/City of Houston Public Works/)).toBeInTheDocument();
+  expect(within(first).getByText(/Review water and sanitary sewer utility plans/)).toBeInTheDocument();
 });
 
 test('opens mobile navigation with one click and navigates from a menu row', async () => {
-  renderPortfolio();
+  renderPortfolio('/projects');
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
   const trigger = within(navigation).getByRole('button', { name: 'Navigation menu' });
 
@@ -75,10 +78,10 @@ test('opens mobile navigation with one click and navigates from a menu row', asy
   expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
   const experience = await screen.findByRole('link', { name: 'Experience' });
-  expect(experience).toHaveAttribute('href', '/about');
+  expect(experience).toHaveAttribute('href', '/');
   fireEvent.click(experience);
 
-  expect(await screen.findByRole('heading', { name: 'Experience' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Evan Vargas', level: 1 })).toBeInTheDocument();
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
@@ -95,9 +98,10 @@ test('shows the standards links on demand', async () => {
   expect(standards).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('opens selected projects from Home and identifies the two Neighbors repositories', async () => {
+test('opens Projects from the menu and keeps both Neighbors project sources', async () => {
   renderPortfolio();
-  const work = screen.getByRole('link', { name: 'Selected projects' });
+  fireEvent.click(screen.getByRole('button', { name: 'Navigation menu' }));
+  const work = await screen.findByRole('link', { name: 'Projects' });
   expect(work).toHaveAttribute('href', '/projects');
   fireEvent.click(work);
 
@@ -132,12 +136,9 @@ test('prioritizes education before certifications and describes the City role wi
   expect(screen.getByText('Continuing Education').closest('details')).not.toHaveAttribute('open');
 });
 
-test('distinguishes the older résumé from current experience and labels profile destinations', () => {
+test('redirects old Contact URLs to the current contact links', async () => {
   renderPortfolio('/contact');
-  expect(screen.getByRole('link', { name: 'Current experience' })).toHaveAttribute('href', '/about');
-  expect(screen.getByRole('link', { name: '2025 résumé (Google Docs)' })).toHaveAttribute(
-    'href', expect.stringContaining('docs.google.com/document/')
-  );
+  expect(await screen.findByRole('heading', { name: 'Evan Vargas', level: 1 })).toBeVisible();
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
-  expect(screen.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  expect(screen.queryByRole('link', { name: /résumé|github/i })).not.toBeInTheDocument();
 });

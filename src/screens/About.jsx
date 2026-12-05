@@ -1,10 +1,11 @@
 import {
   Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel,
-  Badge, Box, Container, Heading, Link, Stack, Text, useColorModeValue, usePrefersReducedMotion,
+  Badge, Box, Container, Flex, Heading, Image, Link, Stack, Text, useColorModeValue, usePrefersReducedMotion,
 } from "@chakra-ui/react";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
+import WorkHistory from "../components/WorkHistory";
 
-const About = () => {
+const Experience = () => {
   const cardBg = useColorModeValue("blue.50", "gray.800");
   const cardBorder = useColorModeValue("blue.200", "blue.500");
   const disclosureHover = useColorModeValue("blue.100", "whiteAlpha.200");
@@ -13,17 +14,31 @@ const About = () => {
 
   return (
     <Box as="main" pb={10}>
-      <Heading
-        as="h1"
-        fontSize={{ base: "2xl", md: "3xl", xl: "4xl" }}
-        textAlign="center"
-        pt={{ base: "20px", xl: "40px" }}
-        color={"#1796F3"}
-      >
-        Experience
-      </Heading>
-
-      <Container maxW="container.xl" pt={{ base: 5, md: 8 }} px={{ base: 4, md: 8 }}>
+      <Container maxW="container.xl" pt={{ base: 4, md: 8 }} px={{ base: 4, md: 8 }}>
+        <Stack as="header" spacing={{ base: 2, md: 3 }} mb={{ base: 4, md: 6 }}>
+          <Flex align="center" gap={{ base: 3, md: 4 }}>
+            <Image src="/assets/VargasEvanProfileSquare.jpg" alt="" borderRadius="full"
+              boxSize={{ base: "64px", md: "80px" }} objectFit="cover" flexShrink={0} />
+            <Box minW={0}>
+              <Heading as="h1" size={{ base: "lg", md: "xl" }}>Evan Vargas</Heading>
+              <Text color={resourceInk} fontSize={{ base: "sm", md: "md" }} mt={1}>
+                Senior Plan Analyst · Houston Public Works
+              </Text>
+            </Box>
+          </Flex>
+          <Flex as="address" id="contact" aria-label="Contact Evan Vargas" fontStyle="normal"
+            wrap="wrap" columnGap={4} rowGap={0} color={resourceInk} fontSize="sm">
+            <Link href="tel:+17133825146" minH="44px" display="inline-flex" alignItems="center" textDecoration="underline">
+              (713) 382-5146
+            </Link>
+            <Link href="mailto:evanvargas@gmail.com" minH="44px" display="inline-flex" alignItems="center" textDecoration="underline">
+              evanvargas@gmail.com
+            </Link>
+            <Link href="https://www.linkedin.com/in/evanvargas/" isExternal minH="44px" display="inline-flex" alignItems="center" textDecoration="underline">
+              LinkedIn
+            </Link>
+          </Flex>
+        </Stack>
         <Box
           as="section"
           aria-labelledby="current-role"
@@ -112,115 +127,7 @@ const About = () => {
                   WORK EXPERIENCE (TABLE STYLE)
                  ========================= */}
               <h2>Work Experience</h2>
-              <Box role="region" aria-label="Work experience table" tabIndex={0} overflowX="auto">
-              <table style={{ minWidth: "34rem" }}>
-                <thead>
-                  <tr>
-                    <th>Employer</th>
-                    <th>Title</th>
-                    <th>Duty / Highlights</th>
-                    <th>Dates</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>City of Houston Public Works · Houston, TX</td>
-                    <td>Senior Plan Analyst</td>
-                    <td>
-                      Review water and sanitary sewer utility plans for Taps &amp; Meters.
-                      Check capacity reservation letters and points of connection against
-                      utility drawings, recorded plats, applicable easements, and approved
-                      plan-and-profile sheets as required. Apply Houston’s Infrastructure
-                      Design Manual and clarify review comments for applicants.
-                    </td>
-                    <td>Dec 2025–Present</td>
-                  </tr>
-                  <tr>
-                    <td>VLK Architects · Houston, TX</td>
-                    <td>Software Dev — BIM Automation & Plugins</td>
-                    <td>
-                      Built Revit plugins and internal tooling in <strong>C#/.NET</strong>,{" "}
-                      <strong>Dynamo</strong>, and <strong>Python</strong> to automate
-                      renumbering, sheet data, and room/door workflows across BIM models;
-                      designed plugin UI panels and interaction flows for internal users;
-                      authored multi-level documentation and delivered training; integrated
-                      Qualtrics/ACC/Azure for process automation and explored Microsoft
-                      Fabric paths for future data workflows.
-                    </td>
-                    <td>Jul 2024 – Mar 2025</td>
-                  </tr>
-
-                  <tr>
-                    <td>Freelance · Houston, TX</td>
-                    <td>Full-Stack Web Developer</td>
-                    <td>
-                      Delivered Single-Page Applications (SPAs) with the{" "}
-                      <strong>MERN stack</strong>, <strong>Redux</strong>, and{" "}
-                      <strong>JWT</strong> auth; designed responsive, component-driven UIs
-                      in React/Chakra/Tailwind with attention to UX and accessibility;
-                      implemented REST APIs and Cloudinary uploads; deployed on
-                      Vercel/Render; validated user flows with Jest/RTL/Cypress; added
-                      real-time chat via WebSocket/Socket.io and verified behavior across
-                      modern browsers.
-                    </td>
-                    <td>Jul 2023 – Apr 2024</td>
-                  </tr>
-
-                  <tr>
-                    <td>Delca Design Group</td>
-                    <td>Project Manager (Architecture)</td>
-                    <td>
-                      Coordinated record drawings for existing complex; revisions for café
-                      kitchen layouts; planning for food production areas; maintained
-                      stakeholder alignment, RFIs, and documentation control across design
-                      iterations.
-                    </td>
-                    <td>2024</td>
-                  </tr>
-
-                  <tr>
-                    <td>Houston-area ISDs</td>
-                    <td>Educator (STEM, English & Writing)</td>
-                    <td>
-                      Project-based instruction; integrated Google/Microsoft tooling; created
-                      outcomes-driven curricula emphasizing communication, problem-solving,
-                      technical writing, and clear documentation for students and faculty.
-                    </td>
-                    <td>2016 – 2023</td>
-                  </tr>
-
-                  <tr>
-                    <td>Curry Boudreaux Architects</td>
-                    <td>Architectural Designer</td>
-                    <td>
-                      Produced medical/nonprofit CD sets using Revit/AutoCAD; created
-                      presentations and marketing assets with Adobe Suite.
-                    </td>
-                    <td>2010 – 2013</td>
-                  </tr>
-
-                  <tr>
-                    <td>Gary Design Architects</td>
-                    <td>Architectural Designer</td>
-                    <td>
-                      Residential elevations; brand collateral (logo/stationery); assisted
-                      renovation documentation.
-                    </td>
-                    <td>2009</td>
-                  </tr>
-
-                  <tr>
-                    <td>Kendall Heaton Architects</td>
-                    <td>Intern Architect</td>
-                    <td>
-                      Contributed to high-rise documentation (fire egress/interiors) using
-                      Cadvance CAD.
-                    </td>
-                    <td>2008</td>
-                  </tr>
-                </tbody>
-              </table>
-              </Box>
+              <WorkHistory />
 
               <hr />
 
@@ -709,4 +616,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default Experience;

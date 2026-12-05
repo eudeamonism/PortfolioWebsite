@@ -19,7 +19,7 @@ const Home = () => {
     <Container as="main" maxW="container.md" px={{ base: 4, md: 8 }}
       pt={{ base: 5, md: 10 }} pb={{ base: 10, md: 16 }}>
       <Center>
-        <NavLink to="/about" aria-label="View experience">
+        <NavLink to="/about" aria-label="View experience" className="portfolio-photo">
           <Image
             src="/assets/VargasEvanProfileSquare.jpg"
             boxSize={{ base: "175px", md: "240px" }}
@@ -35,7 +35,7 @@ const Home = () => {
         Evan Vargas
       </Heading>
       <Text textAlign="center" mt={2} color={ink}>
-        <Link as={NavLink} to="/about" fontWeight="semibold" textDecoration="underline">
+        <Link as={NavLink} to="/about" className="portfolio-section-link" fontWeight="semibold" textDecoration="underline">
           Senior Plan Analyst · City of Houston Public Works
         </Link>
       </Text>

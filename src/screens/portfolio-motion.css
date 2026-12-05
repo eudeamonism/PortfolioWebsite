@@ -1,0 +1,41 @@
+.portfolio-tap {
+  touch-action: manipulation;
+}
+.portfolio-photo {
+  display: inline-block;
+  border-radius: 50%;
+}
+.portfolio-photo:focus-visible,
+.portfolio-section-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@keyframes portfolio-panel-in {
+  from { opacity: 0.94; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-mobile-panel:not([hidden]) {
+    animation: portfolio-panel-in 120ms ease-out;
+  }
+  .portfolio-lift,
+  .portfolio-photo,
+  .portfolio-press {
+    transition: transform 150ms ease-out, background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+  .portfolio-press:active {
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .portfolio-lift:hover {
+    transform: translateY(-1px);
+  }
+  .portfolio-photo:hover {
+    transform: translateY(-2px);
+  }
+}

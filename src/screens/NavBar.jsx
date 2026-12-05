@@ -1,108 +1,153 @@
-import React, { useState } from "react";
-
+import { useEffect, useRef } from "react";
 import {
   Box,
   Flex,
+  IconButton,
+  Link,
+  useDisclosure,
+  useColorModeValue,
   useMediaQuery,
-  Menu,
-  MenuButton,
-  MenuList,
-  Button,
-  Text,
-  MenuItem
 } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
-import { NavLink } from "../components/NavLink";
+import { NavLink, useLocation } from "react-router-dom";
 import { ColorModeSwitcher } from "../components/ColorModeSwitcher";
+import "./portfolio-motion.css";
+
+const links = [
+  { to: "/", label: "About Me", desktopLabel: "Evan Vargas" },
+  { to: "/about", label: "Experience" },
+  { to: "/skills", label: "Skills" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contact", label: "Contact" },
+];
 
 const NavBar = () => {
-  const [activeLink, setActiveLink] = useState(null);
+  const [isDesktop] = useMediaQuery("(min-width: 500px)");
+  const { isOpen, onToggle, onClose } = useDisclosure();
+  const { pathname } = useLocation();
+  const mobileNav = useRef(null);
+  const menuButton = useRef(null);
+  const ink = useColorModeValue("blue.800", "blue.100");
+  const hover = useColorModeValue("blue.50", "whiteAlpha.200");
+  const active = useColorModeValue("blue.100", "whiteAlpha.200");
+  const outline = useColorModeValue("blue.600", "blue.200");
+  const panelBg = useColorModeValue("white", "gray.800");
+  const panelBorder = useColorModeValue("blue.100", "whiteAlpha.300");
 
-  const handleLinkClick = (link) => {
-    setActiveLink(link);
-  };
+  useEffect(onClose, [pathname, isDesktop, onClose]);
 
-  const [isLargerThan500] = useMediaQuery("(min-width: 500px)");
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const dismissOnOutsidePress = (event) => {
+      if (!mobileNav.current?.contains(event.target)) onClose();
+    };
+    const dismissOnEscape = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOnOutsidePress);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOnOutsidePress);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [isOpen, onClose]);
 
   return (
-    <Box>
-      {isLargerThan500 ? (
-        <>
-          <Flex flexDirection="row" justifyContent="space-evenly">
+    <Box as="nav" aria-label="Main navigation">
+      {isDesktop ? (
+        <Flex align="center" justify="space-evenly" gap={1} px={3} py={2} color={ink}>
           <ColorModeSwitcher />
-            
-            <NavLink to="/" onClick={() => handleLinkClick("/")} active={activeLink === "/"}>
-              <Text as="b" fontSize={{ base: "md", md: "lg", xl: "xl" }}>
-                Evan Vargas
-              </Text>
-            </NavLink>
-            <NavLink
-              to="/about"
-              onClick={() => handleLinkClick("/about")}
-              active={activeLink === "/about"}
+          {links.map(({ to, label, desktopLabel }) => (
+            <Link
+              key={to}
+              as={NavLink}
+              end={to === "/"}
+              to={to}
+              className="portfolio-lift"
+              display="inline-flex"
+              alignItems="center"
+              minH="40px"
+              px={{ base: 2, md: 3 }}
+              rounded="md"
+              fontWeight={desktopLabel ? "bold" : "medium"}
+              _hover={{ bg: hover, textDecoration: "none" }}
+              _focusVisible={{ outline: "2px solid", outlineColor: outline, outlineOffset: "2px" }}
+              _activeLink={{ bg: active, fontWeight: "semibold" }}
             >
-              <Text fontSize={{ base: "md", md: "lg", xl: "xl" }}>Experience</Text>
-            </NavLink>
-            <NavLink
-              to="/skills"
-              onClick={() => handleLinkClick("/skills")}
-              active={activeLink === "/skills"}
-            >
-              <Text fontSize={{ base: "md", md: "lg", xl: "xl" }}>Skills</Text>
-            </NavLink>
-            <NavLink
-              to="/projects"
-              onClick={() => handleLinkClick("/projects")}
-              active={activeLink === "/projects"}
-            >
-              <Text fontSize={{ base: "md", md: "lg", xl: "xl" }}>Projects</Text>
-            </NavLink>
-            <NavLink
-              to="/contact"
-              onClick={() => handleLinkClick("/contact")}
-              active={activeLink === "/contact"}
-            >
-              <Text fontSize={{ base: "md", md: "lg", xl: "xl" }}>Contact</Text>
-            </NavLink>
-          </Flex>
-        </>
-      ) : (
-        <Flex mt="4" gap="4">
-          <Menu>
-            <MenuButton as={Button} rightIcon={<HamburgerIcon />} variant="link" fontSize="xl" />
-
-            <MenuList>
-              <MenuItem>
-                <NavLink to="/" onClick={() => handleLinkClick("/")}>
-                  About Me
-                </NavLink>
-              </MenuItem>
-              <MenuItem>
-                <NavLink to="/about" onClick={() => handleLinkClick("/about")}>
-                  Experience
-                </NavLink>
-              </MenuItem>
-
-              <MenuItem>
-                <NavLink to="/skills" onClick={() => handleLinkClick("/skills")}>
-                  Skills
-                </NavLink>
-              </MenuItem>
-
-              <MenuItem>
-                <NavLink to="/projects" onClick={() => handleLinkClick("/projects")}>
-                  Project
-                </NavLink>
-              </MenuItem>
-
-              <MenuItem>
-                <NavLink to="/contact" onClick={() => handleLinkClick("/contact")}>
-                  Contact
-                </NavLink>
-              </MenuItem>
-            </MenuList>
-          </Menu>
+              {desktopLabel || label}
+            </Link>
+          ))}
         </Flex>
+      ) : (
+        <Box ref={mobileNav} pos="relative" px={3} pt={2}>
+          <IconButton
+            ref={menuButton}
+            type="button"
+            aria-label="Navigation menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-portfolio-links"
+            icon={<HamburgerIcon boxSize={5} />}
+            className="portfolio-press portfolio-tap"
+            variant="ghost"
+            color={ink}
+            minW="48px"
+            minH="48px"
+            bg={isOpen ? active : undefined}
+            onClick={onToggle}
+            _focusVisible={{ outline: "2px solid", outlineColor: outline, outlineOffset: "2px" }}
+          />
+          <Box
+            as="ul"
+            id="mobile-portfolio-links"
+            hidden={!isOpen}
+            className="portfolio-mobile-panel"
+            position="absolute"
+            top="100%"
+            left={3}
+            zIndex="dropdown"
+            listStyleType="none"
+            m={0}
+            mt={1}
+            p={1}
+            minW="13rem"
+            maxW="calc(100vw - 24px)"
+            rounded="lg"
+            shadow="md"
+            borderWidth="1px"
+            borderColor={panelBorder}
+            bg={panelBg}
+            color={ink}
+          >
+            {links.map(({ to, label }) => (
+              <Box as="li" key={to}>
+                <Link
+                  as={NavLink}
+                  end={to === "/"}
+                  to={to}
+                  className="portfolio-tap"
+                  display="flex"
+                  alignItems="center"
+                  minH="48px"
+                  px={3}
+                  rounded="md"
+                  onClick={(event) => {
+                    onClose();
+                    if (event.detail === 0) menuButton.current?.focus();
+                  }}
+                  _hover={{ bg: hover, textDecoration: "none" }}
+                  _focusVisible={{ outline: "2px solid", outlineColor: outline, outlineOffset: "-2px" }}
+                  _activeLink={{ fontWeight: "semibold", bg: active }}
+                >
+                  {label}
+                </Link>
+              </Box>
+            ))}
+          </Box>
+        </Box>
       )}
     </Box>
   );

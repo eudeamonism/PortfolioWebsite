@@ -10,7 +10,7 @@ beforeAll(() => {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: (query) => ({
-      matches: false,
+      matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
       addListener() {},
       removeListener() {},
@@ -60,4 +60,37 @@ test('opens Experience directly and retains past work', () => {
   expect(within(current).getByText('Senior Plan Analyst')).toBeInTheDocument();
   expect(within(current).getByText(/Dec 2025.*Present/)).toBeInTheDocument();
   expect(within(previous).getByText(/VLK Architects/)).toBeInTheDocument();
+});
+
+test('opens mobile navigation with one click and navigates from a menu row', async () => {
+  renderPortfolio();
+  const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+  const trigger = within(navigation).getByRole('button', { name: 'Navigation menu' });
+
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(trigger);
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+  const experience = await screen.findByRole('link', { name: 'Experience' });
+  expect(experience).toHaveAttribute('href', '/about');
+  fireEvent.click(experience);
+
+  expect(await screen.findByRole('heading', { name: 'Experience' })).toBeInTheDocument();
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('shows the standards links on demand', async () => {
+  renderPortfolio('/about');
+  const standards = screen.getByRole('button', { name: 'Standards and documents' });
+
+  expect(standards).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(standards);
+  expect(standards).toHaveAttribute('aria-expanded', 'true');
+  expect(await screen.findByRole('link', { name: '2026 Infrastructure Design Manual' })).toBeVisible();
+
+  fireEvent.click(standards);
+  expect(standards).toHaveAttribute('aria-expanded', 'false');
 });

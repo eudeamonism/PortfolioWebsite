@@ -1,11 +1,15 @@
 import {
-  Badge, Box, Container, Heading, Stack, Text, useColorModeValue,
+  Accordion, AccordionButton, AccordionIcon, AccordionItem, AccordionPanel,
+  Badge, Box, Container, Heading, Link, Stack, Text, useColorModeValue, usePrefersReducedMotion,
 } from "@chakra-ui/react";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
 
 const About = () => {
   const cardBg = useColorModeValue("blue.50", "gray.800");
   const cardBorder = useColorModeValue("blue.200", "blue.500");
+  const disclosureHover = useColorModeValue("blue.100", "whiteAlpha.200");
+  const resourceInk = useColorModeValue("blue.800", "blue.100");
+  const reduceMotion = usePrefersReducedMotion();
 
   return (
     <>
@@ -61,6 +65,48 @@ const About = () => {
               I also set up a Microsoft Bookings intake for plan-review consultations so applicants
               can identify the review comment or requirement they want to discuss before we meet.
             </Text>
+            <Accordion allowToggle reduceMotion={reduceMotion}>
+              <AccordionItem borderColor={cardBorder} borderBottomWidth={0}>
+                <Heading as="h3" size="sm">
+                  <AccordionButton
+                    minH="48px"
+                    px={2}
+                    rounded="md"
+                    fontWeight="semibold"
+                    _hover={{ bg: disclosureHover }}
+                    _expanded={{ bg: disclosureHover }}
+                  >
+                    <Box as="span" flex="1" textAlign="left">Standards and documents</Box>
+                    <AccordionIcon />
+                  </AccordionButton>
+                </Heading>
+                <AccordionPanel px={2} pb={1}>
+                  <Stack spacing={3} fontSize="sm">
+                    <Text>
+                      Houston’s Infrastructure Design Manual covers the easement, water service,
+                      and wastewater drawing requirements I reference in plan review. The City’s
+                      Utility Analysis guidance explains capacity reservations and points of connection.
+                    </Text>
+                    <Link
+                      href="https://www.houstonpermittingcenter.org/media/6371/download?inline="
+                      isExternal
+                      color={resourceInk}
+                      textDecoration="underline"
+                    >
+                      2026 Infrastructure Design Manual
+                    </Link>
+                    <Link
+                      href="https://www.houstonpermittingcenter.org/media/1016/download?inline=#page=1"
+                      isExternal
+                      color={resourceInk}
+                      textDecoration="underline"
+                    >
+                      Wastewater Capacity Reservation guidance
+                    </Link>
+                  </Stack>
+                </AccordionPanel>
+              </AccordionItem>
+            </Accordion>
           </Stack>
         </Box>
 

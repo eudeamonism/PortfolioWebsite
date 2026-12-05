@@ -190,7 +190,7 @@ export default function ExperienceCredentials() {
   return (
     <>
       <Stack as="section" aria-labelledby="education" spacing={3}>
-        <Heading as="h2" id="education" size="md">Education</Heading>
+        <Heading as="h2" id="education" size="md" scrollMarginTop="64px">Education</Heading>
         <ExperienceTable label="Education table" columns={["University","Degree","Dates"]} rows={education} />
         <ExperienceList label="Degrees" rows={education} />
       </Stack>

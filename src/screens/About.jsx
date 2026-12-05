@@ -1,6 +1,7 @@
 import {
   Box, Container, Flex, Heading, Image, Link, Stack, Text, useColorModeValue,
 } from "@chakra-ui/react";
+import { Link as RouterLink } from "react-router-dom";
 import ExperienceCredentials from "../components/ExperienceCredentials";
 import WorkHistory from "../components/WorkHistory";
 
@@ -21,6 +22,13 @@ const Experience = () => {
               </Text>
             </Box>
           </Flex>
+          <Link as={RouterLink} to="/#education" display="block" w="fit-content"
+            minH="44px" fontSize="sm" color={resourceInk} borderRadius="sm"
+            _hover={{ textDecoration: "none" }} _focusVisible={{ outline: "2px solid currentColor", outlineOffset: "3px" }}>
+            <Text as="span" display="block" fontWeight="semibold" textDecoration="underline"
+              textUnderlineOffset="3px">University of Houston</Text>
+            <Text as="span" display="block">Bachelor of Architecture · Master of Education</Text>
+          </Link>
           <Flex as="address" id="contact" aria-label="Contact Evan Vargas" fontStyle="normal"
             scrollMarginTop="64px" wrap="wrap" columnGap={4} rowGap={0} color={resourceInk} fontSize="sm">
             <Link href="tel:+17133825146" minH="44px" display="inline-flex" alignItems="center" textDecoration="underline">

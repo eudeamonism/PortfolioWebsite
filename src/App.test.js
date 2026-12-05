@@ -39,6 +39,9 @@ test('opens Experience on the homepage and shows only the requested contact link
   expect(within(role).getByText(/City of Houston Public Works/)).toBeVisible();
   expect(within(role).getByText(/Dec 2025.*Present/)).toBeVisible();
   expect(screen.queryByText('Current role')).not.toBeInTheDocument();
+  const education = screen.getByRole('link', { name: /University of Houston.*Bachelor of Architecture.*Master of Education/i });
+  expect(education).toHaveAttribute('href', '/#education');
+  expect(screen.getByRole('heading', { name: 'Education', level: 2 })).toHaveAttribute('id', 'education');
   const contact = screen.getByLabelText('Contact Evan Vargas');
   const links = within(contact).getAllByRole('link');
   expect(links.map(link => link.getAttribute('href'))).toEqual([

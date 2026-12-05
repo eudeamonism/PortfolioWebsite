@@ -4,30 +4,30 @@ import {
   Center,
   Image,
   Heading,
-  HStack,
   Link,
-  Button,
+  Text,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
 import { NavLink } from "react-router-dom";
-import { AiOutlineGithub } from "react-icons/ai";
-import { BsLinkedin } from "react-icons/bs";
-import { FcDocument } from "react-icons/fc";
 
 const Home = () => {
+  const currentRoleColor = useColorModeValue("blue.700", "blue.200");
+
   return (
     <>
-      <NavLink to="/about">
-        <Box pt={{ base: "20px", xl: "40px" }}>
+      <Box pt={{ base: "20px", xl: "40px" }}>
           {/* Profile Photo */}
           <Center>
-            <Image
-              src="/assets/VargasEvanProfileSquare.jpg"
-              boxSize={{ base: "175px", md: "275px", xl: "375px" }}
-              borderRadius="full"
-              boxShadow="base"
-              alt="Evan Vargas profile photo"
-            />
+            <NavLink to="/about" aria-label="View experience">
+              <Image
+                src="/assets/VargasEvanProfileSquare.jpg"
+                boxSize={{ base: "175px", md: "275px", xl: "375px" }}
+                borderRadius="full"
+                boxShadow="base"
+                alt="Evan Vargas profile photo"
+              />
+            </NavLink>
           </Center>
 
           {/* Heading */}
@@ -41,8 +41,14 @@ const Home = () => {
             About Me
           </Heading>
 
+          <Text textAlign="center" mt={3} px={4} color={currentRoleColor}>
+            <Link as={NavLink} to="/about" fontWeight="semibold" textDecoration="underline">
+              Senior Plan Analyst · City of Houston Public Works
+            </Link>
+          </Text>
+
           {/* Main Content */}
-          <Container w="full" maxW="container.xl" mt={-2} minW="sm">
+          <Container w="full" maxW="container.xl" mt={-2}>
             <Prose>
   <p style={{ color: "#1B4F8C" }}>
     I’m <strong>Evan Vargas</strong>, a full-stack and automation engineer with hands-on experience
@@ -95,8 +101,7 @@ const Home = () => {
 
             
           </Container>
-        </Box>
-      </NavLink>
+      </Box>
     </>
   );
 };

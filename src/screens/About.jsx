@@ -1,7 +1,12 @@
-import { Box, Container, Heading } from "@chakra-ui/react";
+import {
+  Badge, Box, Container, Heading, Stack, Text, useColorModeValue,
+} from "@chakra-ui/react";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
 
 const About = () => {
+  const cardBg = useColorModeValue("blue.50", "gray.800");
+  const cardBorder = useColorModeValue("blue.200", "blue.500");
+
   return (
     <>
       <Heading
@@ -14,21 +19,59 @@ const About = () => {
         Experience
       </Heading>
 
-      <Container maxW={"container.xl"} pt="10" minW={"lg"}>
-        <Box pt={{ base: "20px", xl: "40px" }}>
-          <Container
-            w="full"
-            minW={"lg"}
-            maxW="container.xl"
-            mt={-12}
-            borderWidth={"1px"}
-          >
+      <Container maxW="container.xl" pt={{ base: 5, md: 8 }} px={{ base: 4, md: 8 }}>
+        <Box
+          as="section"
+          aria-labelledby="current-role"
+          bg={cardBg}
+          borderWidth="1px"
+          borderColor={cardBorder}
+          borderLeftWidth="4px"
+          rounded="lg"
+          p={{ base: 4, md: 6 }}
+          mb={{ base: 6, md: 8 }}
+        >
+          <Stack spacing={3}>
+            <Stack
+              direction={{ base: "column", md: "row" }}
+              justify="space-between"
+              align={{ base: "flex-start", md: "center" }}
+              spacing={{ base: 2, md: 4 }}
+            >
+              <Badge colorScheme="blue">Current role</Badge>
+              <Text fontSize="sm" fontWeight="semibold">Dec 2025–Present</Text>
+            </Stack>
+            <Heading id="current-role" as="h2" size={{ base: "md", md: "lg" }}>
+              Senior Plan Analyst
+            </Heading>
+            <Box>
+              <Text fontWeight="semibold">City of Houston Public Works</Text>
+              <Text fontSize="sm">
+                Infrastructure &amp; Development Services, Taps &amp; Meters · Houston, TX
+              </Text>
+            </Box>
+            <Text>
+              I review architectural and civil utility plans for proposed water and sanitary sewer
+              connections. I check that drawings distinguish existing from proposed utilities and
+              that proposed connections match approved capacity and points of connection. I write
+              clear review comments and meet with applicants and their design teams to explain
+              what needs to be addressed before resubmittal.
+            </Text>
+            <Text>
+              I also set up a Microsoft Bookings intake for plan-review consultations so applicants
+              can identify the review comment or requirement they want to discuss before we meet.
+            </Text>
+          </Stack>
+        </Box>
+
+        <Box borderWidth="1px" rounded="md" px={{ base: 3, md: 4 }}>
             <Prose>
               {/* =========================
                   WORK EXPERIENCE (TABLE STYLE)
                  ========================= */}
               <h4>Work Experience</h4>
-              <table>
+              <Box role="region" aria-label="Work experience table" tabIndex={0} overflowX="auto">
+              <table style={{ minWidth: "34rem" }}>
                 <thead>
                   <tr>
                     <th>Employer</th>
@@ -123,6 +166,7 @@ const About = () => {
                   </tr>
                 </tbody>
               </table>
+              </Box>
 
               <hr />
 
@@ -130,7 +174,8 @@ const About = () => {
                   CERTIFICATIONS
                  ========================= */}
               <h4>Certifications</h4>
-              <table>
+              <Box role="region" aria-label="Certifications table" tabIndex={0} overflowX="auto">
+              <table style={{ minWidth: "34rem" }}>
                 <thead>
                   <tr>
                     <th>Type</th>
@@ -248,6 +293,7 @@ const About = () => {
                   </tr>
                 </tbody>
               </table>
+              </Box>
 
               <hr />
 
@@ -255,7 +301,8 @@ const About = () => {
                   CONTINUING EDUCATION (TABLE STYLE)
                  ========================= */}
               <h4>Continuing Education</h4>
-              <table>
+              <Box role="region" aria-label="Continuing education table" tabIndex={0} overflowX="auto">
+              <table style={{ minWidth: "34rem" }}>
                 <thead>
                   <tr>
                     <th>Course / Source</th>
@@ -564,6 +611,7 @@ const About = () => {
                   </tr>
                 </tbody>
               </table>
+              </Box>
 
               <hr />
 
@@ -571,7 +619,8 @@ const About = () => {
                   EDUCATION (TABLE STYLE)
                  ========================= */}
               <h4>Education</h4>
-              <table>
+              <Box role="region" aria-label="Education table" tabIndex={0} overflowX="auto">
+              <table style={{ minWidth: "34rem" }}>
                 <thead>
                   <tr>
                     <th>University</th>
@@ -592,10 +641,10 @@ const About = () => {
                   </tr>
                 </tbody>
               </table>
+              </Box>
 
               <hr />
             </Prose>
-          </Container>
         </Box>
       </Container>
     </>
